@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>장준호 포트폴리오</title>
+<meta name="claude:search" content="A calm one-page Korean portfolio website of backend developer 장준호. It opens with a short introduction. Below are four main projects with small diagrams and expandable detail, other work, experience, skills and contact. White, dark grey and muted teal. Also: 개발자 포트폴리오, resume site.">
+<meta name="description" content="Java, TypeScript, Rust로 서비스를 개발하고, 그 서비스가 도는 AWS EKS 인프라까지 운영하는 백엔드 개발자입니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="백엔드 개발자 장준호">
+<meta property="og:description" content="Java, TypeScript, Rust로 서비스를 개발하고 AWS EKS 인프라까지 운영합니다.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="intro">
+<nav class="top wrap" aria-label="바로가기">
+<a href="#top" id="top">장준호</a>
+<a href="#projects">프로젝트</a>
+<a href="#career">경력</a>
+<a href="#skills">기술</a>
+<a href="#contact">연락처</a>
+</nav>
+
+<div class="who wrap">
+<h1>백엔드 개발자 장준호입니다</h1>
+<div>
+<p>(주)팀벨 플랫폼팀에서 Java, TypeScript, Rust로 서비스를 개발하고, 그 서비스가 도는 AWS EKS 인프라까지 운영합니다.</p>
+<div class="links"><a href="mailto:junho3004@naver.com">junho3004@naver.com</a><a href="https://github.com/holelung">GitHub</a></div>
+</div>
+</div>
+
+</header>
+
+<main>
+<section class="wrap" id="projects">
+<h2>대표 프로젝트</h2>
+
+<article class="job" id="rebroadcast">
+<div>
+<h3>재방송 자막 자동 송출 엔진</h3>
+<p class="meta">2026.05 ~ · 단독 개발 · Rust, tokio, axum, sqlx, Chromaprint(FFI), PostgreSQL, MinIO, Redis, Prometheus</p>
+<dl>
+<div><dt>문제</dt><dd>재방송은 검수까지 끝난 자막이 이미 있는데도 사람이 다시 붙어야 했습니다. 광고가 잘리거나 옮겨져 본방송과 위치가 어긋나고, 틀린 자막이 조용히 나가는 것이 가장 위험했습니다.</dd></div>
+<div><dt>해결</dt><dd>5초 창 단위로 오디오 지문을 맞춰 재방송 음성이 본방송의 어느 지점인지 찾습니다. 후보 위치를 최대 4개까지 함께 추적하고, 유일성 검사와 점프 가드로 엉뚱한 위치로 넘어가는 것을 막았습니다.</dd></div>
+<div><dt>결과</dt><dd>실방송 3회, 판정 2,605건에서 오송출 0건입니다. 편집점 복귀는 17.6~21.7초에서 5.9~7.5초로 줄었고, 64분 영상 색인은 6.3초 걸립니다.</dd></div>
+</dl>
+<details><summary>더 깊이 보기</summary>
+<ul class="dots">
+<li>5초 창을 1초씩 밀며 지문을 떠서, 편집점이 어중간해도 어느 한 창은 온전히 걸립니다.</li>
+<li>큰 점프는 3번 연속 일관될 때만 확정합니다. 1등과 2등 후보의 점수 차가 작으면 판단을 보류합니다.</li>
+<li>PostgreSQL advisory lock으로 여러 Pod 중 한 곳에서만 작업이 돌게 했습니다.</li>
+<li>송출과 거부를 판정 한 건마다 근거와 함께 기록해, 어느 값을 왜 바꿔야 하는지 추적할 수 있습니다.</li>
+<li>편집점을 걸친 5초 창은 맞출 대상이 없습니다. 그래서 공백을 완전히 없앨 수는 없습니다.</li>
+<li>테스트 약 620개를 두었습니다.</li>
+</ul></details>
+</div>
+<figure>
+<figcaption>재방송 음성을 본방송 위치에 맞추는 원리</figcaption>
+<div class="sync" role="img" aria-label="위는 본방송, 아래는 광고가 잘린 재방송의 음성 파형입니다. 재방송의 지금 위치가 본방송의 어느 지점인지 선으로 이어 보여 줍니다.">
+<p class="tag">본방송<span class="ad">광고</span></p>
+<svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0.0 38.6V61.4M4.1 22.4V77.6M8.1 21.7V78.3M12.2 44.3V55.7M16.3 41.0V59.0M20.3 18.2V81.8M24.4 17.6V82.4M28.5 16.5V83.5M32.5 31.8V68.2M36.6 43.3V56.7M40.7 47.6V52.4M44.7 45.9V54.1M48.8 44.7V55.3M52.8 38.6V61.4M56.9 38.1V61.9M61.0 42.0V58.0M65.0 32.0V68.0M69.1 31.1V68.9M73.2 36.7V63.3M77.2 43.0V57.0M81.3 47.6V52.4M85.4 42.3V57.7M89.4 17.9V82.1M93.5 21.7V78.3M97.6 31.2V68.8M101.6 46.2V53.8M105.7 40.9V59.1M109.8 19.9V80.1M113.8 27.1V72.9M117.9 42.4V57.6M122.0 47.2V52.8M126.0 39.8V60.2M130.1 37.6V62.4M134.1 38.8V61.2M138.2 44.6V55.4M142.3 47.6V52.4M146.3 46.4V53.6M150.4 38.7V61.3M154.5 27.6V72.4M158.5 17.0V83.0M162.6 17.4V82.6M166.7 16.6V83.4M170.7 17.1V82.9M174.8 29.2V70.8M178.9 29.2V70.8M182.9 43.8V56.2M187.0 46.3V53.7M191.1 43.1V56.9M195.1 31.2V68.8M199.2 31.1V68.9M203.3 44.2V55.8M207.3 47.6V52.4M211.4 46.4V53.6M215.4 37.8V62.2M219.5 24.6V75.4M223.6 40.3V59.7M227.6 47.6V52.4M231.7 31.1V68.9M235.8 5.5V94.5M239.8 20.0V80.0M243.9 37.5V62.5M248.0 45.6V54.4M252.0 41.3V58.7M256.1 32.0V68.0M260.2 34.0V66.0M264.2 31.2V68.8M268.3 36.0V64.0M272.4 39.9V60.1M276.4 37.7V62.3M280.5 44.8V55.2M284.6 45.7V54.3M288.6 47.6V52.4M292.7 47.6V52.4M296.7 40.5V59.5M300.8 34.2V65.8M304.9 12.600000000000001V87.4M308.9 27.8V72.2M313.0 39.0V61.0M536.6 12.299999999999997V87.7M540.7 3V97M544.7 34.4V65.6M548.8 46.3V53.7M552.8 24.5V75.5M556.9 28.7V71.3M561.0 40.3V59.7M565.0 47.4V52.6M569.1 47.6V52.4M573.2 45.1V54.9M577.2 41.2V58.8M581.3 37.6V62.4M585.4 36.0V64.0M589.4 42.1V57.9M593.5 43.8V56.2M597.6 44.9V55.1M601.6 44.8V55.2M605.7 41.2V58.8M609.8 31.7V68.3M613.8 21.6V78.4M617.9 23.4V76.6M622.0 25.1V74.9M626.0 31.5V68.5M630.1 33.3V66.7M634.1 46.7V53.3M638.2 44.5V55.5M642.3 42.9V57.1M646.3 36.6V63.4M650.4 43.5V56.5M654.5 47.6V52.4M658.5 43.8V56.2M662.6 22.8V77.2M666.7 35.3V64.7M670.7 41.8V58.2M674.8 44.4V55.6M678.9 22.7V77.3M682.9 4.700000000000003V95.3M687.0 3.8999999999999986V96.1M691.1 16.1V83.9M695.1 32.1V67.9M699.2 45.3V54.7M703.3 46.8V53.2M707.3 44.7V55.3M711.4 41.9V58.1M715.4 42.1V57.9M719.5 38.0V62.0M723.6 35.5V64.5M727.6 36.2V63.8M731.7 35.7V64.3M735.8 41.5V58.5M739.8 46.3V53.7M743.9 43.9V56.1M748.0 34.1V65.9M752.0 7.299999999999997V92.7M756.1 10.299999999999997V89.7M760.2 41.0V59.0M764.2 37.8V62.2M768.3 20.4V79.6M772.4 13.399999999999999V86.6M776.4 38.3V61.7M780.5 47.6V52.4M784.6 39.1V60.9M788.6 40.2V59.8M792.7 35.6V64.4M796.7 44.9V55.1M800.8 46.0V54.0M804.9 47.6V52.4M808.9 47.6V52.4M813.0 41.3V58.7M817.1 34.1V65.9M821.1 21.8V78.2M825.2 3.8999999999999986V96.1M829.3 16.0V84.0M833.3 24.1V75.9M837.4 24.4V75.6M841.5 32.6V67.4M845.5 46.3V53.7M849.6 46.2V53.8M853.7 32.3V67.7M857.7 29.0V71.0M861.8 37.5V62.5M865.9 45.3V54.7M869.9 47.6V52.4M874.0 40.3V59.7M878.0 38.0V62.0M882.1 39.9V60.1M886.2 46.8V53.2M890.2 36.6V63.4M894.3 12.399999999999999V87.6M898.4 16.0V84.0M902.4 22.9V77.1M906.5 41.2V58.8M910.6 46.9V53.1M914.6 41.6V58.4M918.7 30.0V70.0M922.8 23.1V76.9M926.8 24.0V76.0M930.9 23.7V76.3M935.0 36.9V63.1M939.0 41.5V58.5M943.1 43.0V57.0M947.2 46.6V53.4M951.2 47.6V52.4M955.3 47.0V53.0M959.3 36.6V63.4M963.4 23.5V76.5M967.5 23.1V76.9M971.5 30.3V69.7M975.6 44.5V55.5M979.7 30.1V69.9M983.7 21.5V78.5M987.8 30.8V69.2M991.9 42.3V57.7M995.9 45.1V54.9" stroke="var(--mark)" stroke-width="2.2"/><path d="M317.1 10.799999999999997V89.2M321.1 13.399999999999999V86.6M325.2 18.3V81.7M329.3 9.299999999999997V90.7M333.3 23.8V76.2M337.4 21.6V78.4M341.5 15.600000000000001V84.4M345.5 23.7V76.3M349.6 8.600000000000001V91.4M353.7 19.7V80.3M357.7 21.5V78.5M361.8 23.3V76.7M365.9 12.299999999999997V87.7M369.9 15.799999999999997V84.2M374.0 12.299999999999997V87.7M378.0 11.799999999999997V88.2M382.1 9.0V91.0M386.2 6.100000000000001V93.9M390.2 11.299999999999997V88.7M394.3 20.4V79.6M398.4 15.200000000000003V84.8M402.4 20.8V79.2M406.5 23.9V76.1M410.6 15.299999999999997V84.7M414.6 10.700000000000003V89.3M418.7 20.8V79.2M422.8 19.0V81.0M426.8 17.700000000000003V82.3M430.9 11.0V89.0M435.0 14.399999999999999V85.6M439.0 12.600000000000001V87.4M443.1 9.899999999999999V90.1M447.2 16.799999999999997V83.2M451.2 9.299999999999997V90.7M455.3 7.100000000000001V92.9M459.3 22.5V77.5M463.4 6.600000000000001V93.4M467.5 10.600000000000001V89.4M471.5 21.7V78.3M475.6 15.600000000000001V84.4M479.7 12.399999999999999V87.6M483.7 7.0V93.0M487.8 17.1V82.9M491.9 13.5V86.5M495.9 7.600000000000001V92.4M500.0 9.200000000000003V90.8M504.1 6.399999999999999V93.6M508.1 15.399999999999999V84.6M512.2 11.899999999999999V88.1M516.3 20.3V79.7M520.3 10.600000000000001V89.4M524.4 8.799999999999997V91.2M528.5 12.100000000000001V87.9M532.5 10.700000000000003V89.3" stroke="var(--old)" stroke-width="2.2"/><path d="M854 0V100" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<svg class="beam" viewBox="0 0 1000 100" preserveAspectRatio="none"><path fill="var(--beam)" d="M0 0H317.1L426.8 100H109.8Z"/><path fill="var(--beam)" d="M536.6 0H1000L890.2 100H426.8Z"/><path d="M854 0L744 100" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M109.8 38.6V61.4M113.8 22.4V77.6M117.9 21.7V78.3M122.0 44.3V55.7M126.0 41.0V59.0M130.1 18.2V81.8M134.1 17.6V82.4M138.2 16.5V83.5M142.3 31.8V68.2M146.3 43.3V56.7M150.4 47.6V52.4M154.5 45.9V54.1M158.5 44.7V55.3M162.6 38.6V61.4M166.7 38.1V61.9M170.7 42.0V58.0M174.8 32.0V68.0M178.9 31.1V68.9M182.9 36.7V63.3M187.0 43.0V57.0M191.1 47.6V52.4M195.1 42.3V57.7M199.2 17.9V82.1M203.3 21.7V78.3M207.3 31.2V68.8M211.4 46.2V53.8M215.4 40.9V59.1M219.5 19.9V80.1M223.6 27.1V72.9M227.6 42.4V57.6M231.7 47.2V52.8M235.8 39.8V60.2M239.8 37.6V62.4M243.9 38.8V61.2M248.0 44.6V55.4M252.0 47.6V52.4M256.1 46.4V53.6M260.2 38.7V61.3M264.2 27.6V72.4M268.3 17.0V83.0M272.4 17.4V82.6M276.4 16.6V83.4M280.5 17.1V82.9M284.6 29.2V70.8M288.6 29.2V70.8M292.7 43.8V56.2M296.7 46.3V53.7M300.8 43.1V56.9M304.9 31.2V68.8M308.9 31.1V68.9M313.0 44.2V55.8M317.1 47.6V52.4M321.1 46.4V53.6M325.2 37.8V62.2M329.3 24.6V75.4M333.3 40.3V59.7M337.4 47.6V52.4M341.5 31.1V68.9M345.5 5.5V94.5M349.6 20.0V80.0M353.7 37.5V62.5M357.7 45.6V54.4M361.8 41.3V58.7M365.9 32.0V68.0M369.9 34.0V66.0M374.0 31.2V68.8M378.0 36.0V64.0M382.1 39.9V60.1M386.2 37.7V62.3M390.2 44.8V55.2M394.3 45.7V54.3M398.4 47.6V52.4M402.4 47.6V52.4M406.5 40.5V59.5M410.6 34.2V65.8M414.6 12.600000000000001V87.4M418.7 27.8V72.2M422.8 39.0V61.0M426.8 12.299999999999997V87.7M430.9 3V97M435.0 34.4V65.6M439.0 46.3V53.7M443.1 24.5V75.5M447.2 28.7V71.3M451.2 40.3V59.7M455.3 47.4V52.6M459.3 47.6V52.4M463.4 45.1V54.9M467.5 41.2V58.8M471.5 37.6V62.4M475.6 36.0V64.0M479.7 42.1V57.9M483.7 43.8V56.2M487.8 44.9V55.1M491.9 44.8V55.2M495.9 41.2V58.8M500.0 31.7V68.3M504.1 21.6V78.4M508.1 23.4V76.6M512.2 25.1V74.9M516.3 31.5V68.5M520.3 33.3V66.7M524.4 46.7V53.3M528.5 44.5V55.5M532.5 42.9V57.1M536.6 36.6V63.4M540.7 43.5V56.5M544.7 47.6V52.4M548.8 43.8V56.2M552.8 22.8V77.2M556.9 35.3V64.7M561.0 41.8V58.2M565.0 44.4V55.6M569.1 22.7V77.3M573.2 4.700000000000003V95.3M577.2 3.8999999999999986V96.1M581.3 16.1V83.9M585.4 32.1V67.9M589.4 45.3V54.7M593.5 46.8V53.2M597.6 44.7V55.3M601.6 41.9V58.1M605.7 42.1V57.9M609.8 38.0V62.0M613.8 35.5V64.5M617.9 36.2V63.8M622.0 35.7V64.3M626.0 41.5V58.5M630.1 46.3V53.7M634.1 43.9V56.1M638.2 34.1V65.9M642.3 7.299999999999997V92.7M646.3 10.299999999999997V89.7M650.4 41.0V59.0M654.5 37.8V62.2M658.5 20.4V79.6M662.6 13.399999999999999V86.6M666.7 38.3V61.7M670.7 47.6V52.4M674.8 39.1V60.9M678.9 40.2V59.8M682.9 35.6V64.4M687.0 44.9V55.1M691.1 46.0V54.0M695.1 47.6V52.4M699.2 47.6V52.4M703.3 41.3V58.7M707.3 34.1V65.9M711.4 21.8V78.2M715.4 3.8999999999999986V96.1M719.5 16.0V84.0M723.6 24.1V75.9M727.6 24.4V75.6M731.7 32.6V67.4M735.8 46.3V53.7M739.8 46.2V53.8M743.9 32.3V67.7M748.0 29.0V71.0M752.0 37.5V62.5M756.1 45.3V54.7M760.2 47.6V52.4M764.2 40.3V59.7M768.3 38.0V62.0M772.4 39.9V60.1M776.4 46.8V53.2M780.5 36.6V63.4M784.6 12.399999999999999V87.6M788.6 16.0V84.0M792.7 22.9V77.1M796.7 41.2V58.8M800.8 46.9V53.1M804.9 41.6V58.4M808.9 30.0V70.0M813.0 23.1V76.9M817.1 24.0V76.0M821.1 23.7V76.3M825.2 36.9V63.1M829.3 41.5V58.5M833.3 43.0V57.0M837.4 46.6V53.4M841.5 47.6V52.4M845.5 47.0V53.0M849.6 36.6V63.4M853.7 23.5V76.5M857.7 23.1V76.9M861.8 30.3V69.7M865.9 44.5V55.5M869.9 30.1V69.9M874.0 21.5V78.5M878.0 30.8V69.2M882.1 42.3V57.7M886.2 45.1V54.9" stroke="var(--mark)" stroke-width="2.2"/><path d="M744 0V100" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<p class="tag">재방송</p>
+</div>
+<figcaption>광고가 잘린 자리에서 자막이 돌아오기까지</figcaption>
+<div class="bar"><p>편집점 1</p><div><i style="width:56.8%"></i>17.6초</div><div><i style="width:24.2%"></i>7.5초</div></div>
+<div class="bar"><p>편집점 4</p><div><i style="width:70%"></i>21.7초</div><div><i style="width:19%"></i>5.9초</div></div>
+<small>같은 회차(67분)의 개선 전후이고, 이 가운데 5~6초는 원리적으로 남는 공백입니다.</small>
+</figure>
+</article>
+
+<article class="job" id="agent">
+<div>
+<h3>AI 에이전트용 MCP 서버</h3>
+<p class="meta">2026.12 ~ · 설계·개발·운영 배포 · Node.js, TypeScript, Express 5, OAuth 2.1, AWS EKS, Docker</p>
+<dl>
+<div><dt>문제</dt><dd>사용자 신고가 들어오면 사람이 하나씩 읽고, 소스에서 원인을 찾고, 분류와 담당자를 정해야 했습니다. 에이전트에게 맡기려면 누가 연결을 허락했고 어디까지 할 수 있는지부터 정해야 했습니다.</dd></div>
+<div><dt>해결</dt><dd>원격 MCP 서버를 별도 서비스로 만들어 도구 38개를 제공하고, OAuth 2.1 인가 서버를 직접 구현했습니다. 에이전트가 선택지를 올리면 사람이 고르고, 실행기가 별도 브랜치에서 고쳐 Draft MR을 엽니다.</dd></div>
+<div><dt>결과</dt><dd>소리바로 운영에 적용했고, 에이전트가 고친 신고 최소 6건이 릴리스에 들어갔습니다.</dd></div>
+</dl>
+<details><summary>더 깊이 보기</summary>
+<ul class="dots">
+<li>연결은 시스템관리자가 승인하고, 쓰기는 권한을 좁힌 전용 계정만 합니다.</li>
+<li>에이전트는 네트워크를 끊은 샌드박스에서 실행하고, 신고 본문은 지시가 아닌 데이터로만 다룹니다.</li>
+<li>처음에는 위험한 명령을 막았는데, 테스트를 못 돌려 결과 품질이 낮았습니다. 그래서 명령을 막는 대신 실행 환경을 격리했습니다.</li>
+<li>푸시와 Draft MR 생성은 모델이 아니라 실행기가 맡습니다.</li>
+<li>테스트는 MCP 서버 693개, 실행기 350개가 통과합니다.</li>
+</ul></details>
+</div>
+<figure>
+<figcaption>신고 한 건이 고쳐지기까지, 진한 칸은 사람이 정합니다</figcaption>
+<ol class="flow">
+<li>신고 접수<span>사용자</span></li>
+<li>원인 분석, 선택지 제시<span>에이전트</span></li>
+<li class="me">고칠 방법 선택<span>관리자</span></li>
+<li>격리된 환경에서 수정<span>에이전트</span></li>
+<li>Draft MR 열기<span>실행기</span></li>
+<li class="me">검토하고 병합<span>개발자</span></li>
+</ol>
+</figure>
+</article>
+
+<article class="job" id="workroom">
+<div>
+<h3>실시간 문자통역 작업실과 음원 전달</h3>
+<p class="meta">2026.01 ~ · 백엔드 주도 개발 · Spring Boot, STOMP, Redis Pub/Sub, MinIO, MariaDB, React 19</p>
+<dl>
+<div><dt>문제</dt><dd>서버가 여러 Pod로 나뉘면 서로 다른 Pod에 접속한 작업자끼리 메시지가 오가지 않았습니다. 작업자 70명이 동시에 STT를 돌리면 모두 같은 저장소에서 원본을 내려받아 속도가 급락했습니다.</dd></div>
+<div><dt>해결</dt><dd>Redis Pub/Sub 브리지와 분산 락으로 Pod를 넘어 STOMP 메시지가 오가게 했습니다. 원본은 fan-out 디스크 캐시가 한 번만 읽고, 뒤에 온 요청은 받는 중인 파일을 따라 읽습니다.</dd></div>
+<div><dt>결과</dt><dd>여러 Pod에서도 작업실이 실시간으로 동작하고, 70명 동시 STT 병목을 없앴습니다.</dd></div>
+</dl>
+<details><summary>더 깊이 보기</summary>
+<ul class="dots">
+<li>캐시는 서버 프록시, 디스크 캐시, fan-out 순서로 단계마다 드러난 병목을 고치며 만들었습니다.</li>
+<li>노드 디스크 여유가 20% 밑으로 내려가면 캐시를 비우거나 거치지 않게 했습니다.</li>
+<li>STT·LLM 호출을 서버 게이트웨이로 모아 API 키가 브라우저에 닿지 않게 했습니다.</li>
+<li>권한은 요청마다 DB에서 역할을 다시 읽어 판정하고, 접근 이력은 해시 체인으로 묶어 365일 보관합니다.</li>
+</ul></details>
+</div>
+<figure>
+<figcaption>70명이 같은 음원을 열 때 저장소에서 읽는 횟수</figcaption>
+<p>전: 사람마다 한 번씩</p>
+<div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p>후: 모두 합쳐 한 번</p>
+<div class="ticks one" aria-hidden="true"><i></i></div>
+<small>칸 하나가 읽기 한 번입니다.</small>
+</figure>
+</article>
+
+<article class="job" id="hwp">
+<div>
+<h3>브라우저 HWP 편집기 성능 개선과 오픈소스 기여</h3>
+<p class="meta">2026.12 ~ · 원인 분석·개발·검증, 운영 반영 · 오픈소스 외부 기여자 · TypeScript, Rust + WebAssembly, headless Chrome</p>
+<dl>
+<div><dt>문제</dt><dd>200쪽이 넘는 문서에서는 글자 입력이 밀리고, 전체를 선택해 서식을 걸면 몇 분씩 멈췄습니다. 납품 문서라 빨라지더라도 화면과 저장 파일이 달라지면 안 됐습니다.</dd></div>
+<div><dt>해결</dt><dd>편집할 때마다 문서 전체를 다시 계산하던 것을 바뀐 문단과 보이는 쪽만 계산하도록 고치고, 문단마다 반복하던 쪽 나눔을 한 번으로 묶었습니다.</dd></div>
+<div><dt>결과</dt><dd>전체 선택 뒤 굵게가 8분 이상 멈춤에서 1.7초로 줄었습니다. 수정 전후의 화면과 저장 파일이 같은지 단계별로 대조했고, 편집기 rhwp에 고친 내용 2건을 기여해 모두 당일 병합됐습니다.</dd></div>
+</dl>
+<details><summary>더 깊이 보기</summary>
+<ul class="dots">
+<li>편집기 버전을 올릴 때 문서 416개로 회귀를 확인했습니다.</li>
+<li>첫 번째 기여(<a href="https://github.com/edwardkim/rhwp/pull/10509">PR #10509</a>): 머리말·꼬리말 편집 중 Tab이 동작하지 않던 결함을 회귀 테스트, E2E(검사 32개)와 함께 올렸습니다. 메인테이너 코드 보정 없이 병합돼 v0.9.3에 포함됐고, 사내 패치 하나를 지웠습니다.</li>
+<li>두 번째 기여(<a href="https://github.com/edwardkim/rhwp/pull/10606">PR #10606</a>): 여러 문단에 글자 서식을 걸 때 문단마다 구역 전체를 다시 조판하던 문제를 묶음 처리로 고쳤습니다. 공개 표본 77쪽 문서는 53초에서 2.8초, 82쪽 문서는 69초에서 1.3초로 줄었습니다. 릴리스 포함 전입니다.</li>
+<li>이 저장소는 외부 PR을 통합 PR로 묶어 병합해서, 원래 PR은 Closed로 보입니다.</li>
+<li>이슈를 먼저 올리고, 검증한 커밋을 그대로 제출하고, 업무 문서 대신 공개 표본으로 다시 재현해 수치를 냈습니다.</li>
+</ul></details>
+</div>
+<figure>
+<figcaption>222쪽 문서에서 걸리는 시간, 고치기 전을 100으로</figcaption>
+<div class="bar"><p>글자 입력</p><div><i style="width:66%"></i>192ms</div><div><i style="width:8.3%"></i>24ms</div></div>
+<div class="bar"><p>전체 선택</p><div><i style="width:66%"></i>369~1,006ms</div><div><i style="width:3.6%"></i>20ms</div></div>
+<div class="bar"><p>전체 선택 뒤 굵게</p><div><i style="width:66%"></i>8분 이상</div><div><i style="width:3px"></i>1.7초</div></div>
+<small>개발 PC에서 측정했습니다. 전체 선택은 고치기 전의 가장 빠른 값과 비교했습니다.</small>
+</figure>
+</article>
+</section>
+
+<section class="wrap" id="more">
+<h2>다른 작업</h2>
+<div class="more">
+<article><h3>프로그램 등급 재산출, 시험 채점, AI 편성표</h3>
+<p class="meta">2026.11 ~ 2026.12 · 설계·개발, 운영 반영 · NestJS, TypeORM, React 19, PostgreSQL</p>
+<ul class="dots">
+<li>자막 데이터로 방송 프로그램의 등급을 다시 판정합니다. 애매한 경우는 보류해 사람이 정하고, 기준자료 표본 54개의 점수를 모두 재현해 검증했습니다.</li>
+<li>작업자 시험 채점을 워커 스레드로 옮기고, 결과 크기를 1.2GB에서 10.8MB로 줄여 서버 멈춤과 메모리 초과를 해결했습니다. 10만 자를 채점하는 동안 서버 응답 중앙값이 4.2~5.0초에서 1.7ms로 줄었습니다(로컬 측정).</li>
+<li>방송사별 Excel·PDF 편성표를 LLM이 읽어 변경안을 제안합니다. 시각은 코드로 다시 검증하고, 사람이 검토한 뒤 발행합니다.</li>
+</ul></article>
+<article><h3>작업자 소통용 Discord 챗봇</h3>
+<p class="meta">2026.10 ~ · 개발 · NestJS, discord.js, socket.io, TypeScript</p>
+<ul class="dots">
+<li>카카오톡으로 하던 작업자 소통을 Discord로 옮기며 만든 서버입니다. 메시지 본문은 저장하지 않고 중계만 합니다.</li>
+<li>작업자 등급과 Discord 역할을 동기화하고, 등급평가 회차별 채팅·음성 채널을 자동으로 만들고 정리합니다.</li>
+<li>TypeScript 약 9,300줄, 테스트 약 700케이스입니다.</li>
+</ul></article>
+<article><h3>문자통역 서비스 데이터 이관</h3>
+<p class="meta">2026.06 ~ 2026.08 · 이관 스크립트 작성·검증 · MariaDB, SQL</p>
+<ul class="dots">
+<li>기존 문자통역 시스템의 데이터를 소리바로 DB로 옮겼습니다.</li>
+<li>단계마다 중단 조건과 검증 스크립트를 두고, 최대 523,588행 테이블까지 건수와 고아 레코드를 대조했습니다.</li>
+<li>알림톡 템플릿 7종을 정리했습니다.</li>
+</ul></article>
+<article><h3>Timblo의 Windows·macOS 녹음 앱</h3>
+<p class="meta">2025.11 ~ 2025.12 · 녹음 앱 단독 개발(디자인 시안 제외) · Electron, Swift(CoreAudio), C++(Windows Audio API)</p>
+<ul class="dots">
+<li>서비스 본체가 아닌 OS별 녹음 앱을 맡아, 화면과 녹음 기능부터 배포 빌드까지 혼자 개발했습니다.</li>
+<li>시스템 오디오를 받는 Swift·C++ 헬퍼를 만들고, macOS 코드 서명까지 진행했습니다.</li>
+<li>IPC, 컨텍스트 격리, 샌드박싱으로 렌더러 권한을 줄였습니다.</li>
+</ul></article>
+</div>
+</section>
+
+<section class="wrap" id="career">
+<h2>경력</h2>
+<div class="row first"><h3>(주)팀벨 플랫폼팀 연구원</h3><div><b>2025.08 ~ 재직 중</b><p>서비스 백엔드, 레거시 분석, 데이터 마이그레이션, 클라우드 인프라 운영</p></div></div>
+<div class="row"><div><h3>소리바로</h3><p class="meta">2026.01 ~</p></div>
+<ul class="dots">
+<li>관리·작업 시스템(Spring Boot 백엔드, React 19 웹앱)을 주도 개발하고 있습니다. 엔드포인트 약 900개, 테스트 파일 1,300여 개 규모입니다.</li>
+<li>레거시 14개 모듈을 분석해 서비스 이중 생성 결함을 찾고, v8과 v9로 나뉘어 있던 시스템을 v9로 통합했습니다.</li>
+<li>자막 정확도 계산을 100초에서 3.9~5.4초로, 키 입력 지연을 320~760ms에서 24~48ms로 줄이는 등 성능 개선과 장애 대응 30건을 처리했습니다.</li>
+<li>병합 검수용 음원 정렬을 파형 상호상관으로 구현해 운영에 반영했습니다. 위치 오차 중앙값은 0.002초이고, 긴 음원의 파형 로딩은 19.0초에서 0.9초로 줄었습니다.</li>
+<li>STT 13종을 비교해 엔진 선정 근거를 정리하고, STT 2종과 LLM 3종을 서버 게이트웨이로 연동했습니다.</li>
+<li>멱등키가 없는 외부 구인 서비스와 연동하면서, 시간 초과를 별도 상태로 두고 외부 목록과 대조해 공고 중복 등록을 막았습니다.</li>
+</ul></div>
+<div class="row"><div><h3>실시간 송출 서비스</h3><p class="meta">2026.05 ~</p></div>
+<ul class="dots">
+<li>재방송 자막 엔진을 단독으로 개발하고, 등급 재산출, 시험 채점, AI 편성표, Discord 챗봇을 맡았습니다.</li>
+<li>AWS 장애에 대비한 OpenStack 예비 서버를 구축하고, 구버전 AWS 자원을 철거했습니다.</li>
+</ul></div>
+<div class="row"><div><h3>클라우드·DevOps 운영</h3><p class="meta">2026.09 ~</p></div>
+<ul class="dots">
+<li>EKS 위 4개 서비스, 17개 앱의 운영을 인수인계받아 구성과 운영 절차를 문서로 만들었습니다.</li>
+<li>Helm, Istio, Argo CD, Terraform, Jenkins로 배포와 인프라를 관리합니다.</li>
+<li>MR 자동 검사를 위해 EKS에 CI 전용 Karpenter 노드 풀과 GitLab 러너를 구축하고 있습니다. 작업이 있을 때만 노드가 뜨고, 운영 워크로드와 네트워크·권한을 격리합니다.</li>
+</ul></div>
+</section>
+
+<div class="how"><div class="wrap">
+<h2>일하는 방식</h2>
+<div class="grid">
+<div><h3>고친 버그는 규칙으로 남깁니다</h3><p>버그를 고칠 때 같은 종류를 기계가 잡는 장치를 같은 커밋에 넣습니다. 커스텀 ESLint 규칙 16개, 규칙 테스트 24개, API 권한 커버리지 테스트를 운영합니다.</p></div>
+<div><h3>재 보고 나서 고칩니다</h3><p>HWP 편집기가 느렸던 이유는 화면 그리기가 아니라 편집마다 문서 전체를 훑는 계산이었습니다. 재 보기 전에 그리기를 고쳤다면 효과가 없었을 겁니다.</p></div>
+<div><h3>다음 사람이 묻지 않게 적습니다</h3><p>운영을 인수인계받으며 구성과 절차를 문서로 정리했습니다. 다음 사람이 묻지 않아도 일할 수 있게 기록을 남기는 것을 소통이라고 생각합니다.</p></div>
+</div></div></div>
+
+<section class="wrap" id="skills">
+<h2>기술</h2>
+<dl>
+<div class="skill"><dt>언어</dt><dd><b>Java 11, JavaScript, TypeScript, Rust, Python</b><span>Rust는 실무에서 가장 많이 다뤘고 깊이는 계속 익히고 있습니다. Python은 서버 코드를 읽고 일부 수정하는 수준입니다.</span></dd></div>
+<div class="skill"><dt>백엔드</dt><dd><b>Spring Boot, Spring Security, MyBatis, STOMP, NestJS, tokio, axum</b><span>소리바로는 Spring Boot, 실시간 송출 서비스는 NestJS와 Rust로 개발합니다. 업무 SQL은 MyBatis 매퍼로 직접 관리합니다.</span></dd></div>
+<div class="skill"><dt>데이터</dt><dd><b>MariaDB, PostgreSQL, Redis, MinIO</b><span>업무 DB, 분산 락과 실시간 메시지 중계, 음원 저장에 씁니다.</span></dd></div>
+<div class="skill"><dt>인프라</dt><dd><b>AWS(EKS, VPC, ALB·NLB, RDS, ElastiCache, Route53, S3), Kubernetes, Helm, Istio, Argo CD, Terraform, Jenkins, Docker</b><span>실무 서비스 인프라를 운영하고, 로컬에서는 Docker Compose로 앱 6종을 한 번에 띄워 개발합니다.</span></dd></div>
+<div class="skill"><dt>프론트엔드</dt><dd><b>React 19, Vite, Zustand</b><span>소리바로의 작업 화면을 개발합니다.</span></dd></div>
+<div class="skill"><dt>AI·미디어</dt><dd><b>OpenAI, Gemini, Claude, CLOVA Speech, ffmpeg, WebRTC, Chromaprint</b><span>STT·LLM API를 서버 게이트웨이로 연동하고, 음성과 영상을 다룹니다.</span></dd></div>
+<div class="skill"><dt>테스트</dt><dd><b>JUnit 5, Mockito, Vitest</b><span>테스트 파일 1,300여 개 규모의 서비스에서 테스트를 작성합니다.</span></dd></div>
+</dl>
+</section>
+
+<section class="wrap two">
+<div><h2>학력과 교육</h2><ul>
+<li><time>2024.12 ~ 2025.07</time>KH정보교육원, 프로젝트 기반 AWS 풀스택 웹 개발자 양성과정</li>
+<li><time>2020.03 ~ 2025.02</time>명지전문대학 정보통신공학과</li>
+</ul></div>
+<div><h2>수상</h2><ul>
+<li><time>2024.12</time>2024 명지전문대학 캡스톤 디자인 경진대회 장려상</li>
+<li><time>2023.12</time>2023 명지전문대학 학술제 장려상</li>
+<li><time>2018.12</time>2018 창의메이커스필드 바른미래당 대표상</li>
+<li><time>2018.08</time>2018 국제 로봇 올림피아드 은상</li>
+</ul></div>
+</section>
+</main>
+
+<footer id="contact"><div class="wrap">
+<h2>연락처</h2>
+<p class="mail"><a href="mailto:junho3004@naver.com" id="mail">junho3004@naver.com</a><button type="button" class="copy" id="copy" hidden>주소 복사</button></p>
+<p class="links"><a href="https://github.com/holelung">github.com/holelung</a></p>
+</div></footer>
+
+<script src="main.js"></script>
+</body>
+</html>

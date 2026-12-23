@@ -1,0 +1,125 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121819);--ink:light-dark(#1c2628,#e6ecec);--sub:light-dark(#566466,#a3b0b1);
+--tint:light-dark(#f3f6f6,#1a2223);--line:light-dark(#8b989a,#566466);--hair:light-dark(#dde4e4,#2b3536);
+--mark:light-dark(#1f6f75,#86c3c7);--wave:light-dark(#a9c8ca,#3b5f62);--beam:light-dark(#dfebec,#243638);--old:light-dark(#c6d0d1,#465355)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+
+/* 첫 화면 */
+.top{display:flex;flex-wrap:wrap;gap:0 24px;padding-top:14px;padding-bottom:14px;font-weight:500;font-size:16px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top a:first-child{margin-right:auto;font-weight:700}
+.who{padding-top:clamp(36px,7vw,88px);padding-bottom:clamp(44px,7vw,88px)}
+h1{max-width:17em;font-size:clamp(31px,3.9vw,48px);line-height:1.25;font-weight:700;letter-spacing:-.03em}
+.who p{max-width:36em;margin-top:18px;font-size:18px;color:var(--sub)}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px;font-weight:600;font-size:16px}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+.intro{background:var(--tint)}
+
+
+section{padding-top:72px}
+h2{font-size:clamp(26px,2.8vw,34px);line-height:1.15;font-weight:700;letter-spacing:-.035em;margin-bottom:28px}
+h3{font-size:clamp(21px,2vw,25px);line-height:1.3;font-weight:700;letter-spacing:-.025em}
+.meta{font-size:15px;line-height:1.6;color:var(--sub);margin-top:8px}
+
+/* 대표 프로젝트 */
+.job{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;border-top:1px solid var(--line);padding-top:24px;padding-bottom:56px;scroll-margin-top:16px}
+.job dl{margin-top:20px}
+.job dl div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:10px 0}
+dt{font-weight:700}
+.job dl div:last-child dt{color:var(--mark)}
+details{margin-top:12px;border-top:1px solid var(--hair)}
+summary{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;border:solid var(--mark);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}
+details[open] summary::before{transform:rotate(-135deg) translate(-2px,-2px)}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+.dots li{position:relative;padding-left:18px;margin-bottom:10px}
+.dots li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:3px;background:currentColor}
+.job figure{background:var(--tint);padding:24px;align-self:start}
+figcaption{font-weight:700;line-height:1.5;margin-bottom:18px}
+figure small{display:block;font-size:14px;line-height:1.55;color:var(--sub);margin-top:16px}
+.sync{margin-bottom:28px}
+.sync svg{display:block;width:100%;height:52px}
+.sync .beam{height:28px}
+.tag{position:relative;font-size:14px;line-height:1.5;color:var(--sub)}
+.ad{position:absolute;left:42.7%;transform:translateX(-50%)}
+.bar{margin-bottom:18px}
+.bar p{font-size:15px;font-weight:600;margin-bottom:4px}
+.bar div{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.3;margin-bottom:4px}
+.bar i{display:block;height:14px;background:var(--old);flex:none}
+.bar div+div i{background:var(--mark)}
+.bar div+div{font-weight:700}
+.ticks{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:6px 0 20px}
+.ticks i{height:14px;background:var(--old)}
+.ticks.one i{background:var(--mark)}
+.flow li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:11px 14px;margin-bottom:14px;background:var(--bg);font-weight:600;line-height:1.45}
+.flow li+li::before{content:"";position:absolute;left:22px;top:-14px;width:3px;height:14px;background:var(--line)}
+.flow .me{background:var(--mark);color:var(--bg)}
+.flow span{flex:none;font-weight:500}
+
+/* 다른 작업 */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}
+.more article{border-top:1px solid var(--line);padding-top:18px}
+.more h3{font-size:22px}
+.more ul{margin-top:14px}
+
+/* 경력 */
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 48px;border-top:1px solid var(--hair);padding:24px 0}
+.row.first{border-top:1px solid var(--line)}
+.row h3{font-size:21px}
+.row .dots li:last-child{margin-bottom:0}
+
+/* 일하는 방식 */
+.how{background:var(--tint);margin-top:72px;padding-top:56px;padding-bottom:56px}
+.how .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
+.how h3{font-size:22px;margin-bottom:10px}
+
+.skill{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--hair);padding:16px 0}
+.skill:first-of-type{border-top:1px solid var(--line)}
+.skill dt{line-height:1.6}
+.skill b{font-weight:700}
+.skill span{display:block;font-size:16px;color:var(--sub)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.two h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+.two li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;border-top:1px solid var(--hair);padding:12px 0}
+.two time{color:var(--sub);font-size:16px}
+
+footer{background:var(--tint);margin-top:88px;padding-top:56px;padding-bottom:64px}
+footer h2{margin-bottom:12px}
+.copy{font:inherit;font-size:16px;font-weight:600;letter-spacing:0;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+.copy:hover{border-color:var(--ink)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.02em}
+
+@media(max-width:860px){
+.job,.row{grid-template-columns:minmax(0,1fr)}
+.how .grid,.two,.more{grid-template-columns:minmax(0,1fr)}
+section{padding-top:56px}
+}
+@media(max-width:560px){
+body{font-size:16px}
+.top{gap:0 16px}
+.top a:first-child{width:100%}
+.job dl div{grid-template-columns:minmax(0,1fr);gap:0}
+.job figure{padding:20px 16px;margin-left:-4px;margin-right:-4px}
+.skill{grid-template-columns:minmax(0,1fr)}
+.two li{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+.top,.copy{display:none}
+body{font-size:11pt}
+section{padding-top:28px}
+.job,.more article,.row,.skill{break-inside:avoid}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
